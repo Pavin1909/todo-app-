@@ -1,0 +1,320 @@
+:root{
+    --bg:#050505;
+    --surface:#111111;
+    --card:#161616;
+
+    --text:#ffffff;
+    --muted:#b3b3b3;
+
+    --gold:#b8860b;
+    --gold-light:#d4af37;
+    --gold-bright:#f0d878;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+
+    background:
+    linear-gradient(
+        135deg,
+        #000000,
+        #080808,
+        #111111
+    );
+
+    color:var(--text);
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+
+    padding:40px 20px;
+}
+
+/* MAIN CONTAINER */
+
+.container{
+
+    width:100%;
+    max-width:800px;
+
+    background:var(--card);
+
+    padding:30px;
+
+    border-radius:25px;
+
+    border:1px solid rgba(184,134,11,.15);
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,.4);
+}
+
+/* TITLE */
+
+h1{
+
+    text-align:center;
+
+    font-size:3rem;
+
+    margin-bottom:25px;
+
+    background:
+    linear-gradient(
+        90deg,
+        var(--gold),
+        var(--gold-light),
+        var(--gold-bright)
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* INPUT SECTION */
+
+.input-section{
+
+    display:flex;
+    gap:12px;
+
+    margin-bottom:25px;
+}
+
+.input-section input{
+
+    flex:1;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    border:1px solid rgba(184,134,11,.2);
+
+    background:#101010;
+
+    color:white;
+
+    font-size:16px;
+}
+
+.input-section input:focus{
+
+    outline:none;
+
+    border-color:var(--gold-light);
+}
+
+.input-section button{
+
+    padding:15px 25px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:700;
+
+    background:
+    linear-gradient(
+        135deg,
+        var(--gold),
+        var(--gold-light)
+    );
+
+    color:black;
+}
+
+/* FILTER BUTTONS */
+
+.filters{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-bottom:25px;
+
+    flex-wrap:wrap;
+}
+
+.filters button{
+
+    padding:12px 18px;
+
+    border-radius:10px;
+
+    border:1px solid rgba(184,134,11,.15);
+
+    background:#1a1a1a;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.filters button:hover{
+
+    border-color:var(--gold-light);
+}
+
+.filters button.active{
+
+    background:
+    linear-gradient(
+        135deg,
+        var(--gold),
+        var(--gold-light)
+    );
+
+    color:black;
+}
+
+/* TASK LIST */
+
+#taskList{
+
+    list-style:none;
+}
+
+/* TASK CARD */
+
+.task{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:15px;
+
+    background:#1a1a1a;
+
+    border:1px solid rgba(184,134,11,.12);
+
+    border-radius:15px;
+
+    padding:18px;
+
+    margin-bottom:15px;
+
+    transition:.3s;
+}
+
+.task:hover{
+
+    transform:translateY(-3px);
+
+    border-color:var(--gold-light);
+
+    box-shadow:
+    0 10px 20px rgba(184,134,11,.12);
+}
+
+.task span{
+
+    font-size:16px;
+}
+
+/* COMPLETED TASK */
+
+.task.completed span{
+
+    text-decoration:line-through;
+
+    color:var(--muted);
+}
+
+/* ACTIONS */
+
+.task-actions{
+
+    display:flex;
+
+    gap:8px;
+}
+
+.task-actions button{
+
+    padding:8px 14px;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-weight:600;
+}
+
+/* EDIT BUTTON */
+
+.edit-btn{
+
+    background:#2d2d2d;
+
+    color:white;
+}
+
+/* DELETE BUTTON */
+
+.delete-btn{
+
+    background:#7f1d1d;
+
+    color:white;
+}
+
+/* CHECKBOX */
+
+.toggle-task{
+
+    margin-right:12px;
+
+    transform:scale(1.2);
+
+    accent-color:var(--gold-light);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .input-section{
+
+        flex-direction:column;
+    }
+
+    .task{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+    }
+
+    .task-actions{
+
+        width:100%;
+
+        justify-content:flex-end;
+    }
+
+    h1{
+
+        font-size:2.3rem;
+    }
+}
